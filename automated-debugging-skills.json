@@ -1,0 +1,89 @@
+{
+  "name": "automated-debugging-skills",
+  "version": "1.0.0",
+  "description": "自动化问题定位 - 日志分析、异常追踪、根因定位、自动诊断建议，快速定位线上问题",
+  "author": "ClawCode Team",
+  "license": "MIT",
+  "repository": "https://github.com/AIgo-web/clawcode-skills",
+  "keywords": ["问题定位", "日志分析", "异常追踪", "根因分析", "debugging", "troubleshooting", "故障排查", "DevOps"],
+  "dependencies": {
+    "python": ">=3.8",
+    "requests": ">=2.25.0"
+  },
+  "triggers": [
+    "问题定位",
+    "日志分析",
+    "异常排查",
+    "故障定位",
+    "根因分析",
+    "debug分析",
+    "bug定位",
+    "troubleshoot",
+    "automated debugging"
+  ],
+  "capabilities": [
+    "log_analysis",
+    "exception_tracing",
+    "root_cause_analysis",
+    "error_pattern_recognition",
+    "stack_trace_analysis",
+    "performance_bottleneck_detection",
+    "diagnostic_report_generation",
+    "fix_suggestion"
+  ],
+  "config_schema": {
+    "input": {
+      "log_source": {
+        "type": "string",
+        "default": "clipboard",
+        "enum": ["clipboard", "file", "url", "text"],
+        "description": "日志来源：剪贴板、文件、URL、直接粘贴"
+      },
+      "max_log_lines": {"type": "number", "default": 5000, "description": "最大分析行数"},
+      "time_range": {"type": "string", "default": null, "description": "时间范围过滤，如 '2024-01-01 10:00~12:00'"}
+    },
+    "analysis": {
+      "deep_analysis": {"type": "boolean", "default": false, "description": "深度分析模式"},
+      "include_context": {"type": "boolean", "default": true, "description": "包含上下文信息"},
+      "severity_threshold": {
+        "type": "string",
+        "default": "WARNING",
+        "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "FATAL"],
+        "description": "最低分析级别"
+      }
+    },
+    "output": {
+      "format": {"type": "string", "default": "markdown", "enum": ["markdown", "json", "html"]},
+      "include_suggestions": {"type": "boolean", "default": true, "description": "包含修复建议"},
+      "group_by": {"type": "string", "default": "error_type", "enum": ["error_type", "time", "service", "severity"]}
+    }
+  },
+  "supported_log_formats": [
+    "plain_text",
+    "json_logs",
+    "nginx_access",
+    "nginx_error",
+    "apache",
+    "java_stacktrace",
+    "python_traceback",
+    "nodejs_stack",
+    "docker_logs",
+    "kubernetes_logs",
+    "syslog",
+    "custom_regex"
+  ],
+  "examples": [
+    {
+      "description": "分析粘贴的异常日志",
+      "command": "claw automated-debugging-skills analyze --input clipboard"
+    },
+    {
+      "description": "分析指定日志文件",
+      "command": "claw automated-debugging-skills analyze --file /var/log/app/error.log --time '2024-01-01 10:00~12:00'"
+    },
+    {
+      "description": "分析 Java 异常堆栈",
+      "command": "claw automated-debugging-skills analyze --type java_stacktrace --severity ERROR"
+    }
+  ]
+}

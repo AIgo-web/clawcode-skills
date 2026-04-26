@@ -1,0 +1,71 @@
+{
+  "name": "product-analysis-skills",
+  "version": "1.0.0",
+  "description": "产品竞品分析 - 竞品调研、市场定位、功能对比、SWOT分析，生成结构化分析报告",
+  "author": "ClawCode Team",
+  "license": "MIT",
+  "repository": "https://github.com/AIgo-web/clawcode-skills",
+  "keywords": ["竞品分析", "产品调研", "市场定位", "功能对比", "SWOT", "产品经理", "competitive-analysis"],
+  "dependencies": {
+    "python": ">=3.8",
+    "requests": ">=2.25.0",
+    "pandas": ">=1.3.0",
+    "openpyxl": ">=3.0.0"
+  },
+  "triggers": [
+    "竞品分析",
+    "产品调研",
+    "市场分析",
+    "功能对比",
+    "SWOT分析",
+    "竞争对手分析",
+    "product analysis",
+    "competitor research"
+  ],
+  "capabilities": [
+    "competitor_research",
+    "market_positioning",
+    "feature_comparison",
+    "swot_analysis",
+    "pricing_analysis",
+    "user_review_analysis",
+    "report_generation"
+  ],
+  "config_schema": {
+    "search": {
+      "max_competitors": {"type": "number", "default": 5},
+      "include_indirect_competitors": {"type": "boolean", "default": true},
+      "data_sources": {
+        "type": "array",
+        "default": ["web", "app_stores", "social_media", "news"],
+        "description": "数据来源：网页、应用商店、社交媒体、新闻"
+      }
+    },
+    "analysis": {
+      "deep_analysis": {"type": "boolean", "default": false, "description": "是否启用深度分析（消耗更多token）"},
+      "output_format": {"type": "string", "default": "markdown", "enum": ["markdown", "json", "excel"]},
+      "language": {"type": "string", "default": "zh-CN", "description": "报告语言"}
+    },
+    "comparison_dimensions": {
+      "features": {"type": "boolean", "default": true},
+      "pricing": {"type": "boolean", "default": true},
+      "user_experience": {"type": "boolean", "default": true},
+      "market_share": {"type": "boolean", "default": false},
+      "technology_stack": {"type": "boolean", "default": false}
+    }
+  },
+  "examples": [
+    {
+      "description": "分析某产品的竞品情况",
+      "command": "claw product-analysis-skills analyze --product '企业微信' --competitors '钉钉,飞书'"
+    },
+    {
+      "description": "生成SWOT分析报告",
+      "command": "claw product-analysis-skills swot --product 'Notion' --output excel"
+    },
+    {
+      "description": "功能对比矩阵",
+      "command": "claw product-analysis-skills compare --products 'Slack,Teams,Discord' --dimensions features,pricing,ux"
+    }
+  ]
+}
